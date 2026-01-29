@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SiteConfig {
+  id          String @id @default(uuid())
+  heroTitle   String
+  slogan      String
+  aboutMe     String
+  footerText  String
+  socialLinks String // JSON string
+  stats       String? // JSON string
+}
+
+model Project {
+  id           String   @id @default(uuid())
+  title        String
+  role         String
+  solution     String
+  result       String
+  technologies String // JSON string
+  images       String // JSON string
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id      String       @id @default(uuid())
+  name    String
+  slug    String       @unique
+  type    String // 'BLOG' | 'FOOD'
+  posts   Post[]
+  reviews FoodReview[]
+}
+
+model Post {
+  id         String   @id @default(uuid())
+  title      String
+  slug       String   @unique
+  summary    String
+  content    String
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+model FoodReview {
+  id           String   @id @default(uuid())
+  shopName     String
+  dishType     String
+  address      String
+  rating       Float
+  reviewDetail String
+  images       String // JSON string
+  visitedAt    DateTime
+  categoryId   String
+  category     Category @relation(fields: [categoryId], references: [id])
+  createdAt    DateTime @default(now())
+}
